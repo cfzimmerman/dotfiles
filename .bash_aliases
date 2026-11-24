@@ -24,6 +24,11 @@ function gc() {
     git commit -m "$1"
 }
 
+function git() {
+    [[ -t 2 ]] && banner "Use JJ" >&2
+    command git "$@"
+}
+
 alias gp="git push origin"
 alias gpforce="git push origin --force-with-lease"
 
